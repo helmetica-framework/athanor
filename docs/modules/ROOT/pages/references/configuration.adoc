@@ -1,3 +1,91 @@
 = Configuration
 
-TODO: the variables in `Justfile.vars.just` and how to override them.
+Athanor's settings are the variables in `Justfile.vars.just`, imported at the top of the `Justfile`.
+Every version is pinned there with a renovate comment, so Renovate keeps them current.
+
+== Overriding a variable
+
+`just` takes overrides on the command line, before the recipe:
+
+[source,bash]
+----
+just KIND_NODE_VERSION=v1.36.0 ignite
+----
+
+An override holds for that one run only.
+To change a version for everyone, edit `Justfile.vars.just`.
+
+== Cluster
+
+[cols="2,4",options="header"]
+|===
+|Variable |What it sets
+
+|`KIND_CLUSTER`
+|The name of the kind cluster, `athanor`.
+
+|`KIND_NODE_VERSION`
+|The Kubernetes version of the cluster, as a `kindest/node` tag.
+
+|`KIND_VERSION`
+|The kind release that creates the cluster.
+
+|`DOCKER_CONTAINER`, `DOCKER_NETWORK`
+|The control plane container kind creates and the docker network it joins. They follow from `KIND_CLUSTER`; change them together.
+
+|`cluster_dir`, `kind_kubeconfig`
+|Where the cluster's files and its kubeconfig go, `.kind/` in the repository.
+|===
+
+== Platform services
+
+The versions of what `just digest` installs into the cluster, see xref:explanations/architecture.adoc[Structure].
+
+[cols="2,4",options="header"]
+|===
+|Variable |What it sets
+
+|`ISTIO_VERSION`
+|Istio, the gateway controller.
+
+|`GATEWAY_API_VERSION`
+|The Gateway API CRDs, from the experimental channel: Istio's TCP support needs `UDPRoute`, which the standard channel lacks.
+
+|`K8UP_CHART_VERSION`, `K8UP_CRD_VERSION`
+|K8up's Helm chart and its CRDs.
+
+|`CERTMANAGER_VERSION`
+|cert-manager.
+
+|`METALLB_VERSION`
+|MetalLB, which hands out the load balancer addresses.
+
+|`GARAGE_OPERATOR_CHART_VERSION`
+|The Garage operator, which provides the object storage backups go to.
+
+|`COSI_REVISION`
+|The COSI CRDs and controller, as a git revision. Bump it together with the Garage operator, whose COSI client is built against it.
+|===
+
+== Monitoring
+
+The monitoring stack comes from the golden files of `component-helmetica-framework`, so athanor runs the same Prometheus and Alertmanager as production.
+
+[cols="2,4",options="header"]
+|===
+|Variable |What it sets
+
+|`HELMETICA_FRAMEWORK_COMPONENT_REPO`
+|The component repository.
+
+|`HELMETICA_FRAMEWORK_COMPONENT_REF`
+|The branch or tag of it, `master`.
+
+|`MONITORING_NAMESPACE`
+|The namespace the monitoring stack runs in.
+|===
+
+== Tools
+
+`KUSTOMIZE_VERSION`, `jb_version` and `jsonnet_version` pin kustomize, jsonnet-bundler and go-jsonnet.
+They run with `go run`, so nothing has to be installed.
