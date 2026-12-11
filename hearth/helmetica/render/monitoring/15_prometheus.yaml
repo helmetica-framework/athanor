@@ -73,7 +73,7 @@ spec:
     namespace: "syn-helmetica-framework-monitoring"
     resource: "servicemonitors"
   ignoreNamespaceSelectors: false
-  image: "quay.io/prometheus/prometheus:v3.16.0"
+  image: "quay.io/prometheus/prometheus:v3.17.0"
   podMonitorNamespaceSelector:
     matchExpressions:
     - key: "helmetica.io/monitoring"

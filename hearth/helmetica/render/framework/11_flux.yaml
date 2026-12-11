@@ -3587,7 +3587,7 @@ spec:
               fieldPath: "metadata.namespace"
         - name: "SSL_CERT_FILE"
           value: "/etc/trust/ca-certificates.crt"
-        image: "ghcr.io/fluxcd/helm-controller:v1.7.2"
+        image: "ghcr.io/fluxcd/helm-controller:v1.7.3"
         imagePullPolicy: "IfNotPresent"
         livenessProbe:
           httpGet:
@@ -3795,7 +3795,7 @@ spec:
           value: "/tmp/.sigstore"
         - name: "SSL_CERT_FILE"
           value: "/etc/trust/ca-certificates.crt"
-        image: "ghcr.io/fluxcd/source-controller:v1.10.2"
+        image: "ghcr.io/fluxcd/source-controller:v1.10.3"
         imagePullPolicy: "IfNotPresent"
         livenessProbe:
           httpGet:
