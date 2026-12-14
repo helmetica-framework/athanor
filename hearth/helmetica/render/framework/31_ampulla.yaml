@@ -159,6 +159,17 @@ rules:
   - "patch"
   - "update"
   - "watch"
+- apiGroups:
+  - "objectstorage.k8s.io"
+  resources:
+  - "buckets"
+  verbs:
+  - "delete"
+  - "get"
+  - "list"
+  - "patch"
+  - "update"
+  - "watch"
 ---
 apiVersion: "rbac.authorization.k8s.io/v1"
 kind: "ClusterRole"
@@ -295,7 +306,7 @@ spec:
         - "--metrics-cert-path=/tmp/k8s-metrics-server/metrics-certs"
         - "--default-bucket-class=garage"
         - "--default-bucket-access-class=garage"
-        image: "ghcr.io/helmetica-framework/ampulla:v0.1.3"
+        image: "ghcr.io/helmetica-framework/ampulla:v0.2.0"
         livenessProbe:
           httpGet:
             path: "/healthz"
