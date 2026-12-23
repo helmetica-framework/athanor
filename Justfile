@@ -163,6 +163,12 @@ registry-setup $KUBECONFIG=kind_kubeconfig: certmanager-setup
     kubectl apply -f hearth/registry/registry.yaml
     kubectl -n kube-system wait --for condition=Ready certificate/registry-cert --timeout 120s
     kubectl -n kube-system wait --for condition=Available deployment/registry --timeout 120s
+    kubectl -n kube-system get secret tls-server-certificate \
+    -o jsonpath='{.data.ca\.crt}' | base64 -d \
+    | sudo tee /usr/local/share/ca-certificates/athanor-registry-ca.crt >/dev/null
+    sudo update-ca-certificates
+    grep -qE '^127\.0\.0\.1[[:space:]]+registry\.kube-system\.svc([[:space:]]|$)' /etc/hosts || \
+        echo '127.0.0.1       registry.kube-system.svc' | sudo tee -a /etc/hosts >/dev/null
 
 # Publish the registry CA plus the host's public roots as a trust bundle for flux
 trustbundle-setup $KUBECONFIG=kind_kubeconfig: registry-setup
