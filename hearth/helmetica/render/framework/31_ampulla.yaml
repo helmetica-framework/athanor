@@ -306,7 +306,7 @@ spec:
         - "--metrics-cert-path=/tmp/k8s-metrics-server/metrics-certs"
         - "--default-bucket-class=garage"
         - "--default-bucket-access-class=garage"
-        image: "ghcr.io/helmetica-framework/ampulla:v0.2.0"
+        image: "ghcr.io/helmetica-framework/ampulla:v0.2.1"
         livenessProbe:
           httpGet:
             path: "/healthz"
